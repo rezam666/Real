@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  background: #050505;
+  color: #ffffff;
+  overscroll-behavior: none;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #f4e7c1;
+  color: #050505;
+}
+
+/* Visible, elegant keyboard focus — never remove focus rings */
+:focus-visible {
+  outline: 1px solid #f4e7c1;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* Slim custom scrollbar for the playlist */
+.room-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.room-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.room-scroll::-webkit-scrollbar-thumb {
+  background: rgba(244, 231, 193, 0.25);
+  border-radius: 4px;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 2px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 11px;
+  width: 11px;
+  margin-top: -4.5px;
+  border-radius: 999px;
+  background: #f4e7c1;
+  box-shadow: 0 0 8px rgba(244, 231, 193, 0.6);
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-track {
+  height: 2px;
+  background: transparent;
+}
+input[type="range"]::-moz-range-thumb {
+  height: 11px;
+  width: 11px;
+  border: none;
+  border-radius: 999px;
+  background: #f4e7c1;
+  box-shadow: 0 0 8px rgba(244, 231, 193, 0.6);
+  cursor: pointer;
+}
+
+@keyframes vinylSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-spin {
+  animation: vinylSpin 2.6s linear infinite;
+  animation-play-state: paused;
+}
+
+.vinyl-spin[data-spinning="true"] {
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
