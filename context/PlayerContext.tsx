@@ -96,8 +96,8 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   // ---- load a track into Howler ---------------------------------------
   const loadTrack = useCallback(
     (index: number, autoplay: boolean) => {
-      const track = tracks[index];
-      howlRef.current?.unload();
+const track = tracks[index];
+if (!track) return;
 
       const howl = new Howl({
         src: [track.audio],
