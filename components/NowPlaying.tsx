@@ -1,11 +1,15 @@
 "use client";
 
+// rest of the file
+
 import { AnimatePresence, motion } from "framer-motion";
 import { usePlayer } from "@/context/PlayerContext";
 import EqualizerBars from "./EqualizerBars";
 
 export default function NowPlaying() {
   const { currentTrack, isPlaying } = usePlayer();
+
+  if (!currentTrack) return null;
 
   return (
     <div className="mt-8 flex flex-col items-center gap-2 text-center">

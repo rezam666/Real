@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import Background from "@/components/Background";
 import AmbientParticles from "@/components/AmbientParticles";
 import VinylPlayer from "@/components/VinylPlayer";

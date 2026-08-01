@@ -73,7 +73,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   // of whatever repeat/shuffle/currentIndex were in scope when it was built.
   const handleTrackEndRef = useRef<() => void>(() => {});
 
-  const currentTrack = tracks[currentIndex];
+  const currentTrack: Track = tracks[currentIndex] ?? tracks[0]!;
 
   // ---- progress polling ----------------------------------------------
   const stopPolling = useCallback(() => {
